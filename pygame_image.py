@@ -10,22 +10,36 @@ def main():
     screen = pg.display.set_mode((800, 600))
     clock  = pg.time.Clock()
     bg_img = pg.image.load("fig/pg_bg.jpg")#練習１
-    rbg_img_img = pg.transform.flip(bg_img, True, False)#練習８
-    kk_img = pg.image.load("fig/3.png")#練習３
-    tmr = 0
+    bg_img = pg.image.load("fig/pg_bg.jpg")  # 練習1
+    bg_img2 = pg.transform.flip(bg_img, True, False)  # 練習8
+    kk_img = pg.image.load("fig/3.png")  # 練習3
     kk_img = pg.transform.flip(kk_img, True, False)
+    kk_rct = kk_img.get_rect()  # 練習10：こうかとんRectの取得
+    kk_rct.center = 300, 200  # 練習10：こうかとんの初期座標の設定
+    tmr = 0
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: return
-        x = tmr%3200#練習５
-        screen.blit(bg_img, [-tmr, 0])#練習２
-        screen.blit(kk_img, [300, 200])#練習４
-        screen.blit(bg_img2, [-x+1600, 200])#練習７
-        screen.blit(bg_img, [-x+3200, 0])#練習９
+
+        key_lst = pg.key.get_pressed()  # 練習10：すべてのキーの押下状態の取得
+        # print(key_lst)
+        if key_lst[pg.K_UP]:  # 上矢印キーが押されていたら
+            kk_rct.move_ip(0, -1)
+        if key_lst[pg.K_DOWN]:  # 下矢印キーが押されていたら
+            kk_rct.move_ip(0, +1)
+        if key_lst[pg.K_LEFT]:  # 左矢印キーが押されていたら
+            kk_rct.move_ip(-1, 0)
+        if key_lst[pg.K_RIGHT]:  # 右矢印キーが押されていたら
+            kk_rct.move_ip(+1, 0)
+
+        x = tmr%3200  # 練習5
+        screen.blit(bg_img, [-x, 0])  # 練習2
+        screen.blit(bg_img2, [-x+1600, 0])  # 練習7
+        screen.blit(bg_img, [-x+3200, 0])  # 練習9
+        screen.blit(kk_img, kk_rct)  # 練習4
         pg.display.update()
         tmr += 1        
-        clock.tick(200)#練習６
-
+        clock.tick(200)  # 練習6
 
 if __name__ == "__main__":
     pg.init()
